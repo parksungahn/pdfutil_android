@@ -1,0 +1,5 @@
+tasks.register('bundleMac', Exec) {
+    dependsOn ':library:runtime'
+    environment 'JAVA_HOME', System.getProperty('java.home')
+    commandLine 'bash','build.sh'
+}

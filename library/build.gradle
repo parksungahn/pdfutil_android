@@ -1,0 +1,12 @@
+plugins { id 'java-library' }
+dependencies {
+    implementation 'org.apache.pdfbox:pdfbox:2.0.37'
+    testImplementation 'junit:junit:4.13.2'
+}
+sourceSets.main.java.srcDir('desktop')
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+tasks.register('runtime', Sync) {
+    from jar
+    from configurations.runtimeClasspath
+    into layout.buildDirectory.dir('runtime')
+}

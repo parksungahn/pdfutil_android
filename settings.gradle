@@ -1,0 +1,3 @@
+rootProject.name='pdfutil'
+include ':library', ':mac'
+dependencyResolutionManagement { repositories { mavenCentral() } }

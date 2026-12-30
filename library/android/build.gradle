@@ -1,0 +1,20 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'pdfutil.engine'
+    compileSdk 36
+    defaultConfig { minSdk 26 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+dependencies { implementation 'com.tom-roush:pdfbox-android:2.0.27.0' }
+// Android's PDFBox port relocates the Java package. Keep a single editing implementation.
+def port = tasks.register('portEngine', Sync) {
+    from '../src/main/java'
+    into layout.buildDirectory.dir('generated/engine')
+    filter { line -> line.replace('org.apache.pdfbox.', 'com.tom_roush.pdfbox.') }
+}
+android.sourceSets.main.java.srcDir('build/generated/engine')
+tasks.named('preBuild').configure { dependsOn port }
+android.sourceSets.main.resources.srcDir('../src/main/resources')
