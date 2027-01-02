@@ -36,6 +36,15 @@ public final class Platform {
             }
         } finally { if (!file.delete()) file.deleteOnExit(); }
     }
+    static byte[] toJpeg(byte[] png) throws IOException {
+        Bitmap image=android.graphics.BitmapFactory.decodeByteArray(png,0,png.length);
+        if(image==null) throw new IOException("이미지를 읽을 수 없습니다.");
+        try {
+            ByteArrayOutputStream out=new ByteArrayOutputStream();
+            if(!image.compress(Bitmap.CompressFormat.JPEG,92,out)) throw new IOException("JPG 변환 실패");
+            return out.toByteArray();
+        } finally { image.recycle(); }
+    }
     static Raster decode(byte[] data) throws IOException {
         Bitmap b=android.graphics.BitmapFactory.decodeByteArray(data,0,data.length);
         if(b==null) throw new IOException("이미지를 읽을 수 없습니다.");
@@ -44,6 +53,19 @@ public final class Platform {
             b.getPixels(r.pixels,0,r.w,0,0,r.w,r.h);
             return r;
         } finally { b.recycle(); }
+    }
+    static byte[] jpeg(com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject image,int maxSide,float quality) throws IOException {
+        Bitmap source=image.getImage();
+        float scale=Math.min(1f,(float)maxSide/Math.max(source.getWidth(),source.getHeight()));
+        Bitmap small=Bitmap.createScaledBitmap(source,Math.max(1,Math.round(source.getWidth()*scale)),
+            Math.max(1,Math.round(source.getHeight()*scale)),true);
+        try {
+            ByteArrayOutputStream out=new ByteArrayOutputStream();
+            if(!small.compress(Bitmap.CompressFormat.JPEG,Math.round(quality*100),out)) throw new IOException("이미지 압축 실패");
+            return out.toByteArray();
+        } finally {
+            if(small!=source) small.recycle();
+        }
     }
     static void closeParser(com.tom_roush.pdfbox.pdfparser.PDFStreamParser parser) { /* This port closes the stream during parse(). */ }
 }

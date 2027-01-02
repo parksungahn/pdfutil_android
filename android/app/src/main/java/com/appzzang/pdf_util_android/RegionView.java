@@ -14,6 +14,7 @@ final class RegionView extends View {
         super(context);page=bitmap;setBackgroundColor(0xffedf1f7);
         setContentDescription("시작점에서 끝점까지 드래그해 영역 선택");
     }
+    @Override protected void onSizeChanged(int w,int h,int oldW,int oldH){selection.setEmpty();}
     @Override protected void onDraw(Canvas canvas){
         float w=getWidth(), h=getHeight(), scale=Math.min(w/page.getWidth(),h/page.getHeight());
         float dx=(w-page.getWidth()*scale)/2,dy=(h-page.getHeight()*scale)/2;

@@ -1,4 +1,8 @@
-# LightPDF · ezPDF · 알PDF 기능 분석과 구현 가능성
+# LightPDF · ezPDF · 알PDF · iLovePDF 기능 분석과 구현 가능성
+
+[추가 분석 — iLovePDF와 PDF Util 0.2.1의 기능 및 UX 비교](docs/ilovepdf.md)
+
+아래는 초기 기술 검토 기록이다. 현재 앱의 구현 상태와 사용법은 [README](README.md)를 기준으로 한다.
 
 조사일: 2026-12-30. 대상: Windows, macOS, Android, iOS (Flutter 기준).
 "라이트pdf"는 LightPDF(lightpdf.com)로 해석했습니다.
